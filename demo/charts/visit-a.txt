@@ -1,0 +1,17 @@
+Visit type: subsequent
+Visit date: 2027-01-12
+# MADE-UP PATIENT A. Every detail is invented for the demo.
+2025-12-02 Health risk assessment completed by patient.
+2026-03-14 Weight 71 kg, blood pressure 132/84.
+2026-03-14 Medication list updated: amlodipine, vitamin D supplement.
+2026-05-20 Sister told she has type 2 diabetes, added to family history.
+2026-06-08 Sees Dr. Example (cardiology clinic) and Corner Pharmacy.
+2026-09-30 Flu vaccine given at the pharmacy.
+2026-10-11 Colon screening due, not yet booked.
+2026-11-02 Patient says no alcohol, never smoked.
+2026-11-18 Short course of tramadol after a dental visit.
+
+## From the patient
+I get dizzy when I stand up quickly.
+Can we talk about my sleep?
+## End of patient section

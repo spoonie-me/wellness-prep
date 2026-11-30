@@ -1,0 +1,13 @@
+Visit type: first
+Visit date: 2027-01-12
+# MADE-UP PATIENT B. Every detail is invented for the demo.
+2026-02-03 Surgery history: left knee, 2019.
+2026-02-03 Father had a heart attack at 60.
+2026-07-15 Mood questionnaire PHQ-2 completed.
+2026-08-01 Fell once on the stairs at home.
+2026-08-01 Hearing not tested.
+2026-10-05 Patient has not returned the health risk assessment.
+
+## From the patient
+Stairs are getting harder.
+## End of patient section
