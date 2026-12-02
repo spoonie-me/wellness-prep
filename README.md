@@ -4,9 +4,9 @@
 
 **A demo, not a medical or billing product. Made-up data only.**
 
-## Install on a Dell GB10 (Linux)
+## Install on Linux
 
-> Status, 30 November 2026: the tests run. On a Dell GB10, a test script (not Portable Computer) drove an earlier or current build with the local model `qwen3-coder-next` from start to finish on the sample files. The Portable Computer steps below follow Perplexity's help pages and have NOT been run yet.
+> Status, 2 December 2026: the tests pass on a Mac. No Portable Computer run of Wellness Prep has happened yet. On the author's Dell GB10 (Ubuntu 26.04.1) the app said on-device models were unavailable because GPU memory capacity could not be determined, so no local model could run there. The steps below follow Perplexity's help pages and have NOT been run.
 
 1. Install Portable Computer:
 
@@ -28,9 +28,32 @@ python3 -m unittest discover -s tests
 
 4. Settings > MCP servers > Add server > Local (stdio). Name: `wellness-prep`. Command: `/usr/bin/python3`. Argument: the full path to `server.py`.
    To use your own folder, set the environment variable `WELLNESS_PREP_DIR` to its full path.
-5. Add the skill: upload `skill/wellness-prep/SKILL.md`.
+5. Skill: upload `skill/wellness-prep/SKILL.md` if your app has a Skills page (Perplexity's help pages do not describe one).
+
+## Install on Windows (Dell Pro Max 16 Plus)
+
+> Status, 2 December 2026: the tests pass on a Mac. Not yet run on Windows and not yet run in Portable Computer. This section will say what happened once the author has done a run.
+
+1. In the Perplexity app, sign in, then in Settings > Local Inference download PPLX 27B. When the card shows Ready, pick PPLX 27B under Local in the model menu. Local tools are used only in Local mode.
+2. Install Python 3 from python.org, or with `winget install -e --id Python.Python.3.13`. Open a new PowerShell window afterwards.
+3. Get this repo (Git, or GitHub's Download ZIP), open PowerShell in its folder and run the tests:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+4. Find the full path to Python (the app needs a full path, it does not search PATH):
+
+```powershell
+python -c "import sys; print(sys.executable)"
+```
+
+5. Menu > Settings > MCP servers > Add server > Local (stdio). Name: `wellness-prep`. Command: the path from step 4. Argument: the full path to `server.py`. Press Test, then Add.
+6. Skills: Perplexity's help pages do not describe adding a `SKILL.md`. If your app has a Skills page, upload `skill/wellness-prep/SKILL.md`. Without it, the prompt below does the job.
 
 ## Try it without Portable Computer
+
+On Windows use `python` in place of `python3`.
 
 ```bash
 python3 tools/smoke_test.py
@@ -40,9 +63,11 @@ It writes `visit-a-txt-clinician.md` and `visit-a-txt-patient.md` in `demo/chart
 
 ## Run
 
-Ask: `Prepare the wellness visits for all charts in the folder`
+Before each run, stop any old server process so Portable Computer starts a fresh one. On Windows: `Get-CimInstance Win32_Process -Filter "Name='python.exe'"`, then `Stop-Process -Id <its id>`.
 
-Optional, if you allow a search: `First check online whether the rule changed`
+In a new Local chat with PPLX 27B, ask: `Use only the Wellness Prep tools to prepare the wellness visits for all charts in the folder. Do not search the web. Do not write or add any text to the pages. Tell me which charts were prepared, the counts, and where the pages are.`
+
+Optional online rule check, only if you allow a search (it leaves the machine, see below): `First check online whether the rule changed`
 
 The two sample charts are invented. Pages are saved in `demo/charts/out/`. What the model picks differs between runs and models.
 
@@ -58,7 +83,7 @@ Plain UTF-8 text. Two header lines, `Visit type: first` or `Visit type: subseque
 - The official wording in `regulation.json` was extracted from the eCFR by `tools/make_regulation.py` (run from the repo folder with `python3 tools/make_regulation.py`. It needs a network connection. The demo does not).
 - The model sends only item names and line ids. Code copies the lines word for word.
 - Items the rule asks to be done at the visit show `DO AT THE VISIT`. Opioid review always shows `ASK AND CHECK`. No status ever says done or met.
-- Cited lines get warnings for some words (such as no, not, deferred, ordered, cancelled, planned), a missing or old leading date, a second date, or no expected word. A line without a warning can still mean the opposite.
+- Cited lines get warnings for some words (such as no, not, deferred, ordered, cancelled, planned), a missing, old or future leading date, a second date, or no expected word. A line without a warning can still mean the opposite.
 - The patient page is fixed text plus the lines from the patient section. 
 
 ## The rules
@@ -79,7 +104,7 @@ The optional online check asks one fixed question about the amendment date. Only
 
 "The chart stays" depends on you selecting a local model and declining cloud steps in Portable Computer. I have not verified what Portable Computer itself sends.
 
-The tool makes no network calls. If you allow the rule check, Perplexity performs a search. The skill tells the model to send only the fixed question, before reading any chart. **The tool cannot enforce this.** Read Portable Computer's approval prompt and decline anything containing chart content.
+The tool makes no network calls. The run prompt above does not use the rule check. If you allow it anyway, Perplexity performs a cloud search with one fixed question and that question holds no chart content. The skill tells the model to send only the fixed question, before reading any chart. **The tool cannot enforce this.** Read Portable Computer's approval prompt and decline anything containing chart content.
 
 Local MCP servers run outside Portable Computer's sandbox. This one reads `.txt` and `.md` files directly inside its folder, and writes only to `out/` there.
 

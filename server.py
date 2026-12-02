@@ -164,17 +164,18 @@ def reported_date():
 
 def rule_banner():
     base = (f"Checklist from 42 CFR 410.15, text current to {rules.TEXT_CURRENT_TO} "
-            f"(newest amendment {rules.NEWEST_AMENDMENT}). Official page: {rules.SOURCE_URL}")
+            f"(newest amendment {rules.NEWEST_AMENDMENT}).")
+    page = f" Official page: {rules.SOURCE_URL}"
     date, checked = reported_date()
     if not date:
-        return base + " . No online rule check recorded."
+        return base + " No online rule check recorded." + page
     warning = ""
     if date > rules.NEWEST_AMENDMENT:
         warning = " **THE RULE MAY HAVE CHANGED. Check the official page before using this checklist.**"
     elif date < rules.NEWEST_AMENDMENT:
         warning = " The reported date is OLDER than the one built in, so this check is not reliable."
-    return (f"{base} . Online check on {checked}: the AI model reported newest amendment {date}. "
-            f"Code did not verify this.{warning}")
+    return (f"{base} Online check on {checked}: the AI model reported newest amendment {date}. "
+            f"Code did not verify this.{warning}{page}")
 
 
 def render_clinician(name, kind, date, lines, findings):
